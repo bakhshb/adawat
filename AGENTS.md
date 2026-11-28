@@ -25,7 +25,7 @@ Taken from `.github/workflows/ci.yml`, which runs them on every pull request and
 | Translation files | `python3 scripts/arabic.py && git diff --exit-code -- Resources windows/shared` | yes |
 | Linux app | `dotnet build linux/src/Adawat.Linux/Adawat.Linux.csproj -c Release` | yes |
 | Shared core | `dotnet test --project windows/tests/Adawat.Core.Tests -f net10.0` | yes (needs `ffmpeg` on the PATH) |
-| Shared core, Arabic (Saudi Arabia) system | the same test command with `LANG=ar_SA.UTF-8 LC_ALL=ar_SA.UTF-8` and `--no-build`. Its Hijri calendar has broken saving PDFs before | yes |
+| Shared core, Arabic (Saudi Arabia) system | run right after the normal core test command: the same command with `LANG=ar_SA.UTF-8 LC_ALL=ar_SA.UTF-8` and `--no-build`. Its Hijri calendar has broken saving PDFs before | yes |
 | Android | `android/tools/fetch-native.sh`, then in `android/`: `./gradlew testDebugUnitTest --console=plain` and `./gradlew assembleDebug --console=plain` | yes (needs JDK, the Android SDK with NDK and CMake, and network for Gradle dependencies) |
 | Mac | `swift build`, then `swift test` (needs `ffmpeg` and `cwebp`: `brew install ffmpeg webp`) | no, needs macOS |
 | Windows | `dotnet build windows/src/Adawat.App/Adawat.App.csproj -c Release`, then `dotnet test --project windows/tests/Adawat.Core.Tests -f net10.0-windows10.0.22621.0` | no, needs Windows (the app is WPF) |
